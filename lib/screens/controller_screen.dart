@@ -10,9 +10,9 @@ class ControllerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: GameWidget(
-          game: game)),
+      body: GameWidget(
+        game: game
+      ),
     );
   }
 }
