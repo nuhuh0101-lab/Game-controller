@@ -3,6 +3,7 @@ import 'package:flame/components.dart';
 import 'package:flame/input.dart';
 import 'package:game_controller/controller/components/action_button.dart';
 import 'package:game_controller/controller/components/virtual_joystick.dart';
+import 'package:game_controller/controller/gamepad_control.dart';
 
 class ControllerGame extends FlameGame{
   @override
@@ -10,38 +11,118 @@ class ControllerGame extends FlameGame{
   Future<void> onLoad() async{
     await super.onLoad();
 
+    //JoyStick
     add(
       VirtualJoystick(
-        position: Vector2(180, 280)
+        position: Vector2(150, 240)
       )
     );
     
+    //A
     add(
       ActionButton(
         position: Vector2(600, 270),
-        text: 'A'
+        text: 'A',
+        textSize: 24,
+        size: 60,
+        control: GamepadControl.a
       )
     );
 
+    //B
     add(
       ActionButton(
         position: Vector2(655, 205), 
-        text: 'B'
+        text: 'B',
+        textSize: 24,
+        size: 60,
+        control: GamepadControl.b
       )
     );
 
+    //X
     add(
       ActionButton(
         position: Vector2(545, 205), 
-        text: 'X'
+        text: 'X',
+        textSize: 24,
+        size: 60,
+        control: GamepadControl.x
+
+      )
+    );
+
+    //Y
+    add(
+      ActionButton(
+        position: Vector2(600, 140), 
+        text: 'Y',
+        textSize: 24,
+        size: 60,
+        control: GamepadControl.y
+      )
+    );
+
+    //Start
+    add(
+      ActionButton(
+        position: Vector2(340, 270), 
+        text: 'ST',
+        textSize: 20,
+        size: 50,
+        control: GamepadControl.start
+      )
+    );
+
+    //Select
+    add(
+      ActionButton(
+        position: Vector2(460, 270), 
+        text: 'SE',
+        textSize: 20,
+        size: 50,control: GamepadControl.select
+
       )
     );
 
     add(
       ActionButton(
-        position: Vector2(600, 140), 
-        text: 'Y'
-      )
+        position: Vector2(40, 20), 
+        text: 'LT', 
+        textSize: 24, 
+        size: 60,
+        control: GamepadControl.leftTrigger
+        )
+    );
+
+    add(
+      ActionButton(
+        position: Vector2(100, 80), 
+        text: 'LB', 
+        textSize: 24, 
+        size: 60,
+        control: GamepadControl.leftBumper
+        )
+    );
+
+    add(
+      ActionButton(
+        position: Vector2(700, 20), 
+        text: 'RT', 
+        textSize: 24, 
+        size: 60,
+        control: GamepadControl.rightTrigger
+        )
+    );
+
+    add(
+      ActionButton(
+        position: Vector2(640, 80), 
+        text: 'RB', 
+        textSize: 24, 
+        size: 60,
+        control: GamepadControl.rightBumper
+        )
     );
   }
 }

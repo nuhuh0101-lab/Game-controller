@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:game_controller/screens/controller_screen.dart';
+import 'package:flutter/services.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  SystemChrome.setEnabledSystemUIMode(
+    SystemUiMode.immersiveSticky,
+  );
+  
   runApp(const MyApp());
 }
 

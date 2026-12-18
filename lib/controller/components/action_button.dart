@@ -1,24 +1,28 @@
 import 'package:flame/components.dart';
 import 'package:flame/input.dart';
 import 'package:flutter/material.dart';
+import 'package:game_controller/controller/gamepad_control.dart';
 
 class ActionButton extends ButtonComponent{
    ActionButton({
     required Vector2 position,
     required String text,
+    required double textSize,
+    required double size,
+    required GamepadControl control,
   }) 
   
   : super(
     position: position,
-    size: Vector2(60, 60),
+    size: Vector2(size, size),
 
     button: CircleComponent(
-      radius: 30,
+      radius: size/2,
       paint: Paint()..color = Colors.blue,
     ),
 
     buttonDown: CircleComponent(
-      radius: 30,
+      radius: size/2,
       paint: Paint()..color = Colors.blueGrey,
     ),
 
@@ -27,11 +31,11 @@ class ActionButton extends ButtonComponent{
         text: text,
         priority: 1,
         anchor: Anchor.center,
-        position: Vector2(30, 30),
+        position: Vector2(size/2, size/2),
         textRenderer: TextPaint(
           style: TextStyle(
             color: Colors.white,
-            fontSize: 24,
+            fontSize: textSize,
             fontWeight: FontWeight.bold,
           )
         )
