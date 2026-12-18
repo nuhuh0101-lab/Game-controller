@@ -10,3 +10,9 @@ enum GamepadControl {
   start,
   select,
 }
+
+//for dual joystick
+enum StickType {
+  left,
+  right,
+}

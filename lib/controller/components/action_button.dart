@@ -2,6 +2,7 @@ import 'package:flame/components.dart';
 import 'package:flame/input.dart';
 import 'package:flutter/material.dart';
 import 'package:game_controller/controller/gamepad_control.dart';
+import 'package:game_controller/controller/input_manager.dart';
 
 class ActionButton extends ButtonComponent{
    ActionButton({
@@ -10,6 +11,7 @@ class ActionButton extends ButtonComponent{
     required double textSize,
     required double size,
     required GamepadControl control,
+    required InputManager inputManager,
   }) 
   
   : super(
@@ -43,11 +45,13 @@ class ActionButton extends ButtonComponent{
     ],
 
     onPressed: () {
-      print('Button pressed!');
+      inputManager.pressButton(control);
+      inputManager.printJson();
     },
 
     onReleased: () {
-      print('Button released!');
+      inputManager.releaseButton(control);
+      inputManager.printJson();
     },
   );
 }

@@ -1,20 +1,29 @@
 import 'package:flame/game.dart';
 import 'package:flame/components.dart';
 import 'package:flame/input.dart';
+import 'package:game_controller/communication/communication_manager.dart';
 import 'package:game_controller/controller/components/action_button.dart';
 import 'package:game_controller/controller/components/virtual_joystick.dart';
 import 'package:game_controller/controller/gamepad_control.dart';
+import 'package:game_controller/controller/input_manager.dart';
 
 class ControllerGame extends FlameGame{
+  final InputManager inputManager = InputManager();
+  final CommunicationManager communicationManager =CommunicationManager();
+  double sendTimer = 0;
   @override
 
   Future<void> onLoad() async{
     await super.onLoad();
 
+    await communicationManager.connect();
+
+
     //JoyStick
     add(
       VirtualJoystick(
-        position: Vector2(150, 240)
+        position: Vector2(150, 240),
+        inputManager: inputManager
       )
     );
     
@@ -25,7 +34,8 @@ class ControllerGame extends FlameGame{
         text: 'A',
         textSize: 24,
         size: 60,
-        control: GamepadControl.a
+        control: GamepadControl.a,
+        inputManager: inputManager
       )
     );
 
@@ -36,7 +46,8 @@ class ControllerGame extends FlameGame{
         text: 'B',
         textSize: 24,
         size: 60,
-        control: GamepadControl.b
+        control: GamepadControl.b,
+        inputManager: inputManager
       )
     );
 
@@ -47,8 +58,8 @@ class ControllerGame extends FlameGame{
         text: 'X',
         textSize: 24,
         size: 60,
-        control: GamepadControl.x
-
+        control: GamepadControl.x,
+        inputManager: inputManager
       )
     );
 
@@ -59,7 +70,8 @@ class ControllerGame extends FlameGame{
         text: 'Y',
         textSize: 24,
         size: 60,
-        control: GamepadControl.y
+        control: GamepadControl.y,
+        inputManager: inputManager
       )
     );
 
@@ -70,7 +82,8 @@ class ControllerGame extends FlameGame{
         text: 'ST',
         textSize: 20,
         size: 50,
-        control: GamepadControl.start
+        control: GamepadControl.start,
+        inputManager: inputManager
       )
     );
 
@@ -80,8 +93,9 @@ class ControllerGame extends FlameGame{
         position: Vector2(460, 270), 
         text: 'SE',
         textSize: 20,
-        size: 50,control: GamepadControl.select
-
+        size: 50,
+        control: GamepadControl.select,
+        inputManager: inputManager
       )
     );
 
@@ -91,7 +105,8 @@ class ControllerGame extends FlameGame{
         text: 'LT', 
         textSize: 24, 
         size: 60,
-        control: GamepadControl.leftTrigger
+        control: GamepadControl.leftTrigger,
+        inputManager: inputManager
         )
     );
 
@@ -101,7 +116,8 @@ class ControllerGame extends FlameGame{
         text: 'LB', 
         textSize: 24, 
         size: 60,
-        control: GamepadControl.leftBumper
+        control: GamepadControl.leftBumper,
+        inputManager: inputManager
         )
     );
 
@@ -111,7 +127,8 @@ class ControllerGame extends FlameGame{
         text: 'RT', 
         textSize: 24, 
         size: 60,
-        control: GamepadControl.rightTrigger
+        control: GamepadControl.rightTrigger,
+        inputManager: inputManager
         )
     );
 
@@ -121,8 +138,25 @@ class ControllerGame extends FlameGame{
         text: 'RB', 
         textSize: 24, 
         size: 60,
-        control: GamepadControl.rightBumper
+        control: GamepadControl.rightBumper,
+        inputManager: inputManager
         )
     );
+
+    
+  }
+  @override
+  void update(double dt) {
+    super.update(dt);
+
+    sendTimer += dt;
+
+    if (sendTimer >= 0.05) {
+      sendTimer = 0;
+
+      communicationManager.sendControllerState(
+        inputManager.state,
+      );
+    }
   }
 }
